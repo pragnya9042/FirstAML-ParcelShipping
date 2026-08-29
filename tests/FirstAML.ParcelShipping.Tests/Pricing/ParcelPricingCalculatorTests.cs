@@ -28,7 +28,7 @@ public class ParcelPricingCalculatorTests
         // the cheapest of the applicable rules (Small, $3) rather than an
         // arbitrarily-ordered one.
         var calculator = new ParcelPricingCalculator(DefaultPricingRules.Create());
-        var tinyParcel = new Parcel(5m, 5m, 5m);
+        var tinyParcel = new Parcel(5m, 5m, 5m, 0.5m);
 
         var result = calculator.PriceParcel(tinyParcel);
 
@@ -41,7 +41,7 @@ public class ParcelPricingCalculatorTests
     {
         var calculator = new ParcelPricingCalculator(new IParcelPricingRule[] { new NeverApplicableRule() });
 
-        Assert.Throws<InvalidOperationException>(() => calculator.PriceParcel(new Parcel(5m, 5m, 5m)));
+        Assert.Throws<InvalidOperationException>(() => calculator.PriceParcel(new Parcel(5m, 5m, 5m, 0.5m)));
     }
 
     private sealed class NeverApplicableRule : IParcelPricingRule

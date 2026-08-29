@@ -26,10 +26,10 @@ public class ShippingOrderCalculatorTests
     {
         var parcels = new[]
         {
-            new Parcel(5m, 5m, 5m),      // Small: $3
-            new Parcel(40m, 40m, 40m),   // Medium: $8
-            new Parcel(90m, 90m, 90m),   // Large: $15
-            new Parcel(120m, 10m, 10m),  // XL: $25
+            new Parcel(5m, 5m, 5m, 0.5m),      // Small: $3
+            new Parcel(40m, 40m, 40m, 2m),   // Medium: $8
+            new Parcel(90m, 90m, 90m, 5m),   // Large: $15
+            new Parcel(120m, 10m, 10m, 8m),  // XL: $25
         };
 
         var quote = _calculator.CalculateCost(parcels);
@@ -50,9 +50,9 @@ public class ShippingOrderCalculatorTests
     {
         var parcels = new[]
         {
-            new Parcel(5m, 5m, 5m),     // $3
-            new Parcel(5m, 5m, 5m),     // $3
-            new Parcel(40m, 40m, 40m),  // $8
+            new Parcel(5m, 5m, 5m, 0.5m),     // $3
+            new Parcel(5m, 5m, 5m, 0.5m),     // $3
+            new Parcel(40m, 40m, 40m, 2m),  // $8
         };
 
         var quote = _calculator.CalculateCost(parcels);
@@ -63,7 +63,7 @@ public class ShippingOrderCalculatorTests
     [Fact]
     public void CalculateCost_SingleParcelOrder_ReturnsOneLineItem()
     {
-        var quote = _calculator.CalculateCost(new[] { new Parcel(5m, 5m, 5m) });
+        var quote = _calculator.CalculateCost(new[] { new Parcel(5m, 5m, 5m, 0.5m) });
 
         Assert.Single(quote.ParcelCosts);
         Assert.Equal(3m, quote.TotalCost);
@@ -72,7 +72,7 @@ public class ShippingOrderCalculatorTests
     [Fact]
     public void CalculateCost_WithoutSpeedyShipping_HasNoAdditionalCharges()
     {
-        var quote = _calculator.CalculateCost(new[] { new Parcel(5m, 5m, 5m) });
+        var quote = _calculator.CalculateCost(new[] { new Parcel(5m, 5m, 5m, 0.5m) });
 
         Assert.Empty(quote.AdditionalCharges);
     }
@@ -82,8 +82,8 @@ public class ShippingOrderCalculatorTests
     {
         var parcels = new[]
         {
-            new Parcel(5m, 5m, 5m),     // Small: $3
-            new Parcel(40m, 40m, 40m),  // Medium: $8
+            new Parcel(5m, 5m, 5m, 0.5m),     // Small: $3
+            new Parcel(40m, 40m, 40m, 2m),  // Medium: $8
         };
 
         var quote = _calculator.CalculateCost(parcels, useSpeedyShipping: true);
@@ -98,8 +98,8 @@ public class ShippingOrderCalculatorTests
     {
         var parcels = new[]
         {
-            new Parcel(5m, 5m, 5m),     // Small: $3
-            new Parcel(40m, 40m, 40m),  // Medium: $8
+            new Parcel(5m, 5m, 5m, 0.5m),     // Small: $3
+            new Parcel(40m, 40m, 40m, 2m),  // Medium: $8
         };
 
         var quoteWithoutSpeedy = _calculator.CalculateCost(parcels);
@@ -114,8 +114,8 @@ public class ShippingOrderCalculatorTests
     {
         var parcels = new[]
         {
-            new Parcel(5m, 5m, 5m),     // Small: $3
-            new Parcel(40m, 40m, 40m),  // Medium: $8
+            new Parcel(5m, 5m, 5m, 0.5m),     // Small: $3
+            new Parcel(40m, 40m, 40m, 2m),  // Medium: $8
         };
 
         var quoteWithoutSpeedy = _calculator.CalculateCost(parcels);

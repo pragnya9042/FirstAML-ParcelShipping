@@ -1,14 +1,16 @@
 namespace FirstAML.ParcelShipping.Pricing.Rules;
 
-/// <summary>XL parcel: any dimension &gt;= 100cm. Flat cost of $25.</summary>
-public sealed class ExtraLargeParcelPricingRule : IParcelPricingRule
+/// <summary>
+/// XL parcel: any dimension &gt;= 100cm. $25 flat, plus $2/kg over the 10kg weight limit.
+/// </summary>
+public sealed class ExtraLargeParcelPricingRule : SizeBasedPricingRuleBase
 {
     private const decimal MinDimensionCm = 100m;
-    private const decimal FlatCost = 25m;
 
-    public string ParcelType => "XL";
+    protected override decimal FlatCost => 25m;
+    protected override decimal WeightLimitKg => 10m;
 
-    public bool CanPrice(Parcel parcel) => parcel.MaxDimension >= MinDimensionCm;
+    public override string ParcelType => "XL";
 
-    public decimal CalculateCost(Parcel parcel) => FlatCost;
+    public override bool CanPrice(Parcel parcel) => parcel.MaxDimension >= MinDimensionCm;
 }

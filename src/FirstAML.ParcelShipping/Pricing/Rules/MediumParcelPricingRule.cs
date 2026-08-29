@@ -1,14 +1,16 @@
 namespace FirstAML.ParcelShipping.Pricing.Rules;
 
-/// <summary>Medium parcel: all dimensions &lt; 50cm. Flat cost of $8.</summary>
-public sealed class MediumParcelPricingRule : IParcelPricingRule
+/// <summary>
+/// Medium parcel: all dimensions &lt; 50cm. $8 flat, plus $2/kg over the 3kg weight limit.
+/// </summary>
+public sealed class MediumParcelPricingRule : SizeBasedPricingRuleBase
 {
     private const decimal MaxDimensionCm = 50m;
-    private const decimal FlatCost = 8m;
 
-    public string ParcelType => "Medium";
+    protected override decimal FlatCost => 8m;
+    protected override decimal WeightLimitKg => 3m;
 
-    public bool CanPrice(Parcel parcel) => parcel.MaxDimension < MaxDimensionCm;
+    public override string ParcelType => "Medium";
 
-    public decimal CalculateCost(Parcel parcel) => FlatCost;
+    public override bool CanPrice(Parcel parcel) => parcel.MaxDimension < MaxDimensionCm;
 }
