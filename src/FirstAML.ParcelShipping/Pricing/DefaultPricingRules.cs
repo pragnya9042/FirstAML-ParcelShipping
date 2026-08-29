@@ -14,5 +14,6 @@ public static class DefaultPricingRules
         new MediumParcelPricingRule(),
         new LargeParcelPricingRule(),
         new ExtraLargeParcelPricingRule(),
+        new HeavyParcelPricingRule(),
     };
 }

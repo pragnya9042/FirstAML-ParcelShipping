@@ -37,6 +37,22 @@ public class ParcelPricingCalculatorTests
     }
 
     [Fact]
+    public void PriceParcel_PicksHeavy_WhenSizeBasedWeightSurchargeMakesItCheaper()
+    {
+        // A small (dimension-wise) but very heavy parcel: Small's rate is
+        // $3 + (60 - 1) * $2 = $121. Heavy's rate is $50 + (60 - 50) * $1 = $60.
+        // The calculator should pick Heavy here, purely because it's cheaper -
+        // Heavy has no dimension check of its own to trigger this.
+        var calculator = new ParcelPricingCalculator(DefaultPricingRules.Create());
+        var smallButHeavyParcel = new Parcel(5m, 5m, 5m, 60m);
+
+        var result = calculator.PriceParcel(smallButHeavyParcel);
+
+        Assert.Equal("Heavy", result.ParcelType);
+        Assert.Equal(60m, result.Cost);
+    }
+
+    [Fact]
     public void PriceParcel_Throws_WhenNoRuleCanPriceTheParcel()
     {
         var calculator = new ParcelPricingCalculator(new IParcelPricingRule[] { new NeverApplicableRule() });
