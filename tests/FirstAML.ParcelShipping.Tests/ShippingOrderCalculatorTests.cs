@@ -68,4 +68,59 @@ public class ShippingOrderCalculatorTests
         Assert.Single(quote.ParcelCosts);
         Assert.Equal(3m, quote.TotalCost);
     }
+
+    [Fact]
+    public void CalculateCost_WithoutSpeedyShipping_HasNoAdditionalCharges()
+    {
+        var quote = _calculator.CalculateCost(new[] { new Parcel(5m, 5m, 5m) });
+
+        Assert.Empty(quote.AdditionalCharges);
+    }
+
+    [Fact]
+    public void CalculateCost_WithSpeedyShipping_AddsSurchargeAsSeparateLineItem()
+    {
+        var parcels = new[]
+        {
+            new Parcel(5m, 5m, 5m),     // Small: $3
+            new Parcel(40m, 40m, 40m),  // Medium: $8
+        };
+
+        var quote = _calculator.CalculateCost(parcels, useSpeedyShipping: true);
+
+        var speedyCharge = Assert.Single(quote.AdditionalCharges);
+        Assert.Equal("Speedy Shipping", speedyCharge.Name);
+        Assert.Equal(11m, speedyCharge.Amount); // equal to the parcels' total, doubling the order
+    }
+
+    [Fact]
+    public void CalculateCost_WithSpeedyShipping_DoublesTheOrderTotal()
+    {
+        var parcels = new[]
+        {
+            new Parcel(5m, 5m, 5m),     // Small: $3
+            new Parcel(40m, 40m, 40m),  // Medium: $8
+        };
+
+        var quoteWithoutSpeedy = _calculator.CalculateCost(parcels);
+        var quoteWithSpeedy = _calculator.CalculateCost(parcels, useSpeedyShipping: true);
+
+        Assert.Equal(11m, quoteWithoutSpeedy.TotalCost);
+        Assert.Equal(22m, quoteWithSpeedy.TotalCost);
+    }
+
+    [Fact]
+    public void CalculateCost_WithSpeedyShipping_DoesNotChangeIndividualParcelCosts()
+    {
+        var parcels = new[]
+        {
+            new Parcel(5m, 5m, 5m),     // Small: $3
+            new Parcel(40m, 40m, 40m),  // Medium: $8
+        };
+
+        var quoteWithoutSpeedy = _calculator.CalculateCost(parcels);
+        var quoteWithSpeedy = _calculator.CalculateCost(parcels, useSpeedyShipping: true);
+
+        Assert.Equal(quoteWithoutSpeedy.ParcelCosts, quoteWithSpeedy.ParcelCosts);
+    }
 }
