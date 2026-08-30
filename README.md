@@ -85,4 +85,14 @@ test` from the repo root.
 3. Weight-based surcharges per size category
 4. Heavy parcel type
 
+## Next steps: Step 5 (discounts)
 
+Not implemented yet, by choice - I'd rather submit a clean, tested solution
+to Steps 1-4 than rush this one.
+
+Small mania and Medium mania are each straightforward on their own. The
+tricky part is that Mixed mania can use any parcel, including ones the
+other two discounts could also use - so picking the true best combination
+across all three at once is a real optimisation problem, not a quick fix.
+
+Happy to walk through my thinking on this in more detail.
